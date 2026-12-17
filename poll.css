@@ -1,10 +1,13 @@
 ```css
 /*
 * HELLO MARIANE – JAPANESE COFFEE SHOP POLL
-* Thème : carnet japonais / papeterie cosy
+* Theme: Japanese notebook / cosy stationery
 */
 
-/* TYPOGRAPHIE */
+/* =================================
+   TYPOGRAPHIE
+================================= */
+
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
 
 
@@ -45,18 +48,4 @@
 
     box-shadow:
         3px 7px 18px rgba(65, 43, 30, 0.20),
-        0 2px 4px rgba(65, 43, 30, 0.08);
-
-    transition: opacity 0.8s ease;
-    opacity: 0;
-}
-
-/* Typographie générale */
-.custom,
-.custom * {
-    font-family: 'Fredoka', sans-serif;
-}
-
-
-/* =================================
-   VISIBIL
+        0 2px 4px rgba(65, 43, 
