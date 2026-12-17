@@ -1,43 +1,25 @@
 ```css
 /*
 * HELLO MARIANE – JAPANESE COFFEE SHOP POLL
-* Theme: Japanese notebook / cosy stationery
+* Japanese notebook / cosy stationery
 */
-
-/* =================================
-   TYPOGRAPHIE
-================================= */
 
 @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap');
 
 
 /* =================================
-   FOND PRINCIPAL DU POST-IT
+   POST-IT PRINCIPAL
 ================================= */
 
 .custom {
     position: relative;
+    isolation: isolate;
     box-sizing: border-box;
+
     width: 440px;
     padding: 32px 22px 20px;
 
-    /* Papier crème quadrillé */
-    background-color: #F9F2E1;
-
-    background-image:
-        linear-gradient(
-            to right,
-            rgba(145, 125, 108, 0.22) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            to bottom,
-            rgba(145, 125, 108, 0.22) 1px,
-            transparent 1px
-        );
-
-    background-size: 22px 22px;
-    background-position: 0 0;
+    background: #F9F2E1 !important;
 
     border: 2px solid rgba(98, 57, 39, 0.18);
     border-radius: 5px;
@@ -55,6 +37,7 @@
 }
 
 /* Typographie générale */
+
 .custom,
 .custom * {
     font-family: 'Fredoka', sans-serif;
@@ -62,10 +45,54 @@
 
 
 /* =================================
+   VÉRITABLE FOND À CARREAUX
+================================= */
+
+/* Calque quadrillé indépendant */
+
+.custom::after {
+    content: "";
+    position: absolute;
+
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+
+    border-radius: 4px;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 23px,
+            rgba(145, 125, 108, 0.32) 23px,
+            rgba(145, 125, 108, 0.32) 24px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent 0px,
+            transparent 23px,
+            rgba(145, 125, 108, 0.32) 23px,
+            rgba(145, 125, 108, 0.32) 24px
+        );
+}
+
+/* Le contenu reste au-dessus du quadrillage */
+
+.custom .metaInfo,
+.custom .options,
+.custom .credits,
+.custom .border {
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =================================
    VISIBILITÉ ET ANIMATIONS
 ================================= */
 
-/* Apparition du sondage */
 .custom.active {
     opacity: 1;
     animation: pollAppear 0.6s ease both;
@@ -76,20 +103,21 @@
         opacity: 0;
         translate: 0 12px;
     }
-
     to {
         opacity: 1;
         translate: 0 0;
     }
 }
 
-/* Le résultat reste visible après Finish Poll */
+/* Résultats visibles après Finish Poll */
+
 .custom.finished {
     opacity: 1;
     pointer-events: auto;
 }
 
-/* Disparition uniquement avec Hide Poll */
+/* Disparition avec Hide Poll */
+
 .custom.removing {
     animation: pollHide 0.65s ease forwards;
     pointer-events: none;
@@ -101,7 +129,6 @@
         translate: 0 0;
         scale: 1;
     }
-
     to {
         opacity: 0;
         translate: 0 -12px;
@@ -111,14 +138,16 @@
 
 
 /* =================================
-   PETIT SCOTCH DORÉ
+   SCOTCH DORÉ
 ================================= */
 
 .custom::before {
     content: "";
     position: absolute;
+
     top: -10px;
     left: 50%;
+
     transform: translateX(-50%) rotate(-2deg);
 
     width: 96px;
@@ -129,7 +158,7 @@
     box-shadow:
         0 1px 3px rgba(80, 55, 30, 0.10);
 
-    z-index: 2;
+    z-index: 3;
 }
 
 
@@ -140,6 +169,7 @@
 .custom .metaInfo {
     background: transparent;
     overflow: hidden;
+
     padding: 0 2px;
     margin-top: 8px;
 }
@@ -148,13 +178,16 @@
 .custom .duration {
     float: left;
     width: 49%;
+
     box-sizing: border-box;
 
     text-align: center;
+
     padding: 11px 5px;
     margin: 8px 0 14px;
 
     background: rgba(249, 242, 225, 0.78);
+
     border: 1px solid rgba(98, 57, 39, 0.12);
     border-radius: 8px;
 
@@ -172,6 +205,7 @@
     display: block;
 
     color: #623927;
+
     font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
@@ -190,15 +224,18 @@
     margin: 9px 0;
 
     background: rgba(249, 238, 211, 0.76);
+
     border: 1px solid rgba(98, 57, 39, 0.13);
     border-radius: 8px;
 
     color: #623927;
+
     font-size: 19px;
     font-weight: 600;
     line-height: 1.4;
 
     text-overflow: ellipsis;
+
     transition: all 0.5s;
 }
 
@@ -212,6 +249,7 @@
     margin-bottom: 15px;
 
     background: rgba(228, 173, 133, 0.88);
+
     border: 1px solid rgba(98, 57, 39, 0.10);
     border-radius: 8px;
 
@@ -219,9 +257,11 @@
     white-space: normal;
 
     color: #623927;
+
     font-size: 24px;
     font-weight: 700;
     line-height: 1.3;
+
     text-align: center;
 }
 
@@ -232,8 +272,10 @@
 
 .custom .options li .number {
     position: absolute;
+
     top: 50%;
     left: 13px;
+
     transform: translateY(-50%);
 
     padding: 5px 11px;
@@ -242,6 +284,7 @@
     border-radius: 50%;
 
     color: #623927;
+
     font-size: 15px;
     font-weight: 700;
 }
@@ -253,10 +296,12 @@
 
 .custom .options li .procent {
     position: absolute;
+
     top: 13px;
     right: 13px;
 
     color: #623927;
+
     font-size: 16px;
     font-weight: 700;
 }
@@ -271,6 +316,7 @@
     margin-top: 9px;
 
     background: rgba(98, 57, 39, 0.14);
+
     border-radius: 10px;
     overflow: hidden;
 }
@@ -280,6 +326,7 @@
     height: 100%;
 
     background: #A77B5D;
+
     border-radius: 10px;
 
     transition: width 1s;
@@ -294,6 +341,7 @@
     font-size: 19px;
     font-weight: 600;
     line-height: 1.4;
+
     color: #623927;
 }
 
@@ -307,12 +355,14 @@
     overflow: hidden;
 
     background: transparent;
+
     border: none;
     border-radius: 0;
 
     text-align: center;
 
     color: #623927;
+
     font-size: 15px;
     font-weight: 600;
 }
@@ -331,7 +381,8 @@
    ANIMATION DES RÉSULTATS
 ================================= */
 
-/* Les options perdantes s'estompent */
+/* Options perdantes */
+
 .custom.finished .options li:not(.highest) {
     opacity: 0.38;
     animation: loserFade 0.8s ease both;
@@ -341,13 +392,13 @@
     from {
         opacity: 1;
     }
-
     to {
         opacity: 0.38;
     }
 }
 
-/* Mise en valeur du résultat gagnant */
+/* Option gagnante */
+
 .custom.finished .options li.highest {
     position: relative;
     z-index: 1;
@@ -355,6 +406,7 @@
     opacity: 1;
 
     background: rgba(249, 242, 225, 0.98);
+
     border: 2px solid #A77B5D;
 
     color: #623927;
@@ -367,12 +419,10 @@
         opacity: 0;
         scale: 0.92;
     }
-
     65% {
         opacity: 1;
         scale: 1.04;
     }
-
     100% {
         opacity: 1;
         scale: 1;
@@ -380,23 +430,27 @@
 }
 
 /* Pourcentage gagnant */
+
 .custom.finished .options li.highest .procent {
     color: #623927;
     font-weight: 700;
 }
 
 /* Barre gagnante */
+
 .custom.finished .options li.highest .bar .bar-inner {
     background: #806047;
     transition: width 1.2s ease;
 }
 
-/* Masquer les instructions après le vote */
+/* Masquer les instructions */
+
 .custom.finished .options li.help {
     height: 0;
 }
 
-/* Atténuer les informations secondaires */
+/* Informations secondaires */
+
 .custom.finished .metaInfo {
     opacity: 0.45;
     transition: opacity 0.8s;
@@ -409,10 +463,12 @@
 
 .custom .credits {
     text-align: center;
+
     opacity: 1;
     transition: all 1s;
 
     height: 25px;
+
     clear: both;
     overflow: hidden;
 
@@ -434,6 +490,7 @@
 
 .custom .border {
     border: 0;
+    background: transparent !important;
 }
 
 
